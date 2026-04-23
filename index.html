@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Binance para Streamers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --velvet: #2D0A3E;
+    --velvet-dark: #1A0526;
+    --velvet-mid: #3D1155;
+    --velvet-light: #5C2080;
+    --gold: #D4AF37;
+    --gold-light: #F5D76E;
+    --gold-bright: #FFE566;
+    --gold-dim: #A07820;
+    --cream: #FFF8E7;
+    --white: #ffffff;
+    --text-light: #EDD9FF;
+    --warn: #FF6B6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--velvet-dark);
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Sparkle canvas background */
+  #sparkle-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .content-wrap { position: relative; z-index: 1; }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 70px 20px 50px;
+    background: radial-gradient(ellipse at 50% 0%, #5C1A8A 0%, var(--velvet-dark) 70%);
+    border-bottom: 2px solid var(--gold-dim);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    color: var(--velvet-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--gold-light);
+    text-shadow: 0 0 40px rgba(212,175,55,0.4);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--white); }
+
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .gold-line {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto;
+    border-radius: 2px;
+  }
+
+  /* ─── STEPS CONTAINER ─── */
+  .steps {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* ─── STEP CARD ─── */
+  .step-card {
+    background: linear-gradient(135deg, rgba(93,32,128,0.45) 0%, rgba(45,10,62,0.7) 100%);
+    border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(212,175,55,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 60px rgba(212,175,55,0.15), 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .step-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--velvet-dark);
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+  }
+
+  .step-title-wrap {}
+  .step-emoji { font-size: 1.4rem; margin-bottom: 2px; }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+
+  /* ─── CONTENT BLOCKS ─── */
+  .step-body { display: flex; flex-direction: column; gap: 14px; }
+
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: clamp(1rem, 2vw, 1.12rem);
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .item-list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.6rem;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ─── TIP / WARNING BOXES ─── */
+  .tip-box, .warn-box, .info-box {
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: clamp(0.95rem, 2vw, 1.08rem);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.55;
+  }
+
+  .tip-box {
+    background: rgba(212,175,55,0.12);
+    border: 1px solid rgba(212,175,55,0.35);
+    color: var(--gold-light);
+  }
+
+  .warn-box {
+    background: rgba(255,107,107,0.1);
+    border: 1px solid rgba(255,107,107,0.4);
+    color: #FFB5B5;
+  }
+
+  .info-box {
+    background: rgba(92,32,128,0.3);
+    border: 1px solid rgba(212,175,55,0.2);
+    color: var(--text-light);
+  }
+
+  .box-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .box-text strong { display: block; margin-bottom: 4px; font-size: 1.05em; }
+
+  /* ─── NETWORK CHIPS ─── */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .chip {
+    background: linear-gradient(135deg, var(--velvet-light), var(--velvet-mid));
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-light);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 30px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── STEPS DIVIDER ─── */
+  .step-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold-dim);
+    font-size: 1.3rem;
+    justify-content: center;
+    opacity: 0.6;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    color: var(--text-light);
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  /* Sparkle animation */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-card { animation: floatUp 0.6s ease both; }
+  .step-card:nth-child(1) { animation-delay: 0.05s; }
+  .step-card:nth-child(3) { animation-delay: 0.1s; }
+  .step-card:nth-child(5) { animation-delay: 0.15s; }
+  .step-card:nth-child(7) { animation-delay: 0.2s; }
+  .step-card:nth-child(9) { animation-delay: 0.25s; }
+  .step-card:nth-child(11) { animation-delay: 0.3s; }
+  .step-card:nth-child(13) { animation-delay: 0.35s; }
+</style>
+</head>
+<body>
+
+<canvas id="sparkle-bg"></canvas>
+
+<div class="content-wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">✦ Guía Exclusiva para Streamers ✦</div>
+    <h1>Crea tu cuenta en<br><span>Binance</span> paso a paso</h1>
+    <div class="gold-line"></div>
+    <p>Todo lo que necesitas saber para empezar a recibir pagos en crypto, explicado de forma simple y segura.</p>
+  </header>
+
+  <!-- STEPS -->
+  <div class="steps">
+
+    <!-- PASO 1 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">1</div>
+        <div class="step-title-wrap">
+          <div class="step-emoji">📱</div>
+          <div class="step-title">Descargar la app oficial</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <ul class="item-list">
+          <li>Ve a <strong>App Store</strong> (iPhone) o <strong>Google Play</strong> (Android)</li>
+          <li>Busca <strong>Binance</strong> en el buscador</li>
+          <li>Verifica que sea la app oficial del desarrollador Binance</li>
+          <li>Descarga e instala normalmente</li>
+        </ul>
+        <div class="warn-box">
+          <span class="box-icon">🚨</span>
+          <div class="box-text">
+            <strong>¡Cuidado!</strong>
+            Nunca descargues la app desde links enviados por terceros o por redes sociales. Solo usa App Store o Google Play.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider">▼</div>
+
+    <!-- PASO 2 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">2</div>
+        <div class="step-title-wrap">
+          <div class="step-emoji">✉️</div>
+          <div class="step-title">Crear tu cuenta</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <ul class="item-list">
+          <li>Abre la app y toca <strong>Registrarse</strong></li>
+          <li>Puedes registrarte con tu <strong>correo electrónico</strong> o tu <strong>número de celular</strong></li>
+        </ul>
+        <div class="tip-box">
+          <span class="box-icon">💡</span>
+          <div class="box-text">
+            <strong>Recomendación</strong>
+            Usa un correo personal al que siempre tengas acceso. Si pierdes acceso al correo, puedes perder tu cuenta.
+          </div>
+        </div>
+        <ul class="item-list">
+          <li>Crea una <strong>contraseña segura</strong> — guárdala en un lugar seguro (apúntala si es necesario)</li>
+        </ul>
+        <div class="warn-box">
+          <span class="box-icon">⛔</span>
+          <div class="box-text">
+            <strong>Contraseñas que NO debes usar:</strong>
+            Tu fecha de nacimiento, tu nombre, o números fáciles como 123456.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider">▼</div>
+
+    <!-- PASO 3 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">3</div>
+        <div class="step-title-wrap">
+          <div class="step-emoji">🪪</div>
+          <div class="step-title">Verificación de identidad (KYC)</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <ul class="item-list">
+          <li>Ve a <strong>Perfil → Verificación</strong> dentro de la app</li>
+          <li>Te van a pedir: <strong>documento de identidad</strong>, <strong>selfie de tu cara</strong> y en algunos casos un comprobante de residencia</li>
+        </ul>
+        <div class="info-box">
+          <span class="box-icon">🌎</span>
+          <div class="box-text">
+            <strong>¿Qué documento usar?</strong>
+            En Colombia → tu cédula. En otros países → el documento de identidad local que te corresponda.
+          </div>
+        </div>
+        <div class="tip-box">
+          <span class="box-icon">⏳</span>
+          <div class="box-text">Este proceso puede tardar desde unos minutos hasta varias horas. Ten paciencia, es normal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider">▼</div>
+
+    <!-- PASO 4 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">4</div>
+        <div class="step-title-wrap">
+          <div class="step-emoji">🔒</div>
+          <div class="step-title">Activar seguridad</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="warn-box">
+          <span class="box-icon">🛡️</span>
+          <div class="box-text"><strong>Este paso es MUY importante.</strong> Protege tu cuenta contra robos y hackers.</div>
+        </div>
+        <ul class="item-list">
+          <li><strong>Verificación por SMS</strong> — te manda un código al celular cada vez que entras</li>
+          <li><strong>Google Authenticator</strong> — una app que genera códigos de seguridad cada 30 segundos</li>
+          <li><strong>Código anti-phishing</strong> — una palabra secreta que aparece en todos los emails de Binance para que sepas que son legítimos</li>
+        </ul>
+        <div class="tip-box">
+          <span class="box-icon">✅</span>
+          <div class="box-text">Activa los tres. Cuantas más capas de seguridad, mejor protegida estará tu cuenta.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider">▼</div>
+
+    <!-- PASO 5 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">5</div>
+        <div class="step-title-wrap">
+          <div class="step-emoji">💸</div>
+          <div class="step-title">Configurar para recibir pagos</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <ul class="item-list">
+          <li>La crypto más usada para pagos entre streamers es <strong>USDT</strong> (equivale a dólares)</li>
+          <li>Ve a <strong>Wallet → Depositar → Buscar USDT</strong></li>
+          <li>Escoge la <strong>red correcta</strong> antes de compartir tu dirección</li>
+        </ul>
+        <div class="info-box">
+          <span class="box-icon">🌐</span>
+          <div class="box-text">
+            <strong>Redes más comunes:</strong>
+          </div>
+        </div>
+        <div class="chips">
+          <div class="chip">TRC20</div>
+          <div class="chip">BEP20</div>
+          <div class="chip">ERC20</div>
+        </div>
+        <div class="warn-box">
+          <span class="box-icon">⚠️</span>
+          <div class="box-text">
+            <strong>¡OJO! Esto es crítico.</strong>
+            Si te envían USDT por una red diferente a la que seleccionaste, el dinero puede perderse para siempre. Antes de recibir, pregunta siempre por cuál red te van a enviar y asegúrate de coincidir.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider">▼</div>
+
+    <!-- PASO 6 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">6</div>
+        <div class="step-title-wrap">
+          <div class="step-emoji">💰</div>
+          <div class="step-title">Vender USDT y pasar a pesos</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <ul class="item-list">
+          <li>Ve a la sección <strong>P2P</strong> dentro de Binance</li>
+          <li>Selecciona <strong>Vender</strong> y elige <strong>USDT</strong></li>
+          <li>Elige tu <strong>método de pago</strong> (transferencia bancaria, etc.)</li>
+          <li>Escoge un comprador con <strong>buena reputación</strong> (muchas operaciones exitosas)</li>
+        </ul>
+        <div class="warn-box">
+          <span class="box-icon">🚨</span>
+          <div class="box-text">
+            <strong>Regla de oro:</strong>
+            Confirma que el dinero llegó a tu cuenta bancaria ANTES de liberar el USDT. Nunca liberes primero.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider">▼</div>
+
+    <!-- PASO 7 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">7</div>
+        <div class="step-title-wrap">
+          <div class="step-emoji">🏦</div>
+          <div class="step-title">Retirar a cuenta bancaria</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <ul class="item-list">
+          <li>Dependiendo de tu país, puedes <strong>transferir directo a tu banco</strong></li>
+          <li>O usar <strong>billeteras locales</strong> disponibles en tu región</li>
+          <li>También puedes hacerlo a través de <strong>P2P</strong> (como en el paso 6)</li>
+        </ul>
+        <div class="tip-box">
+          <span class="box-icon">💡</span>
+          <div class="box-text">Si tienes dudas sobre cómo retirar en tu país específico, pregunta en la comunidad antes de intentarlo por primera vez.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /steps -->
+
+  <footer class="footer">
+    ✦ Hecho con amor para la comunidad streamer ✦<br>
+    Consulta siempre fuentes oficiales de Binance para cambios en sus procesos.
+  </footer>
+
+</div><!-- /content-wrap -->
+
+<script>
+// Sparkle particles
+const canvas = document.getElementById('sparkle-bg');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = document.body.scrollHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const particles = [];
+const COLORS = ['#D4AF37','#F5D76E','#FFE566','#ffffff','#EDD9FF','#A07820'];
+
+for (let i = 0; i < 120; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * 5000,
+    r: Math.random() * 2.5 + 0.5,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    speed: Math.random() * 0.4 + 0.1,
+    phase: Math.random() * Math.PI * 2,
+    freq: Math.random() * 0.02 + 0.005
+  });
+}
+
+let frame = 0;
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  frame++;
+  for (const p of particles) {
+    const alpha = (Math.sin(p.phase + frame * p.freq) + 1) / 2;
+    ctx.globalAlpha = alpha * 0.8;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cross sparkle for larger ones
+    if (p.r > 1.8) {
+      ctx.globalAlpha = alpha * 0.4;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.r * 3, p.y);
+      ctx.lineTo(p.x + p.r * 3, p.y);
+      ctx.moveTo(p.x, p.y - p.r * 3);
+      ctx.lineTo(p.x, p.y + p.r * 3);
+      ctx.stroke();
+    }
+
+    p.y -= p.speed;
+    if (p.y < -10) {
+      p.y = canvas.height + 10;
+      p.x = Math.random() * canvas.width;
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // Resize canvas height to match document
+  if (frame % 60 === 0) {
+    canvas.height = document.body.scrollHeight;
+  }
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
